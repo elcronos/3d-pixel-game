@@ -1,0 +1,11 @@
+{
+  "renderer": "2.5d",
+  "title": "Cloudbound",
+  "tagline": "Leap the sky gardens to the blue windmill",
+  "a": "Jump",
+  "b": "Dash",
+  "sky": "#3B9DEA",
+  "horizon": "#FFD7B8",
+  "accent": "#FFCC5B",
+  "solution": "R35 A R77 A R65 A R54 A R15 B R42 A R15 B R42 A R50"
+}

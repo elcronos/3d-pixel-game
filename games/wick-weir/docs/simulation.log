@@ -1,0 +1,11 @@
+Compass in area 0 guided through 3 locks to (-29.12,-12.55), target (-31.00,-11.00) after 2868 frames
+Compass in area 1 guided through 5 locks to (-33.49,-22.10), target (-35.00,-24.00) after 3752 frames
+Compass in area 2 guided through 7 locks to (19.08,-57.80), target (17.00,-59.00) after 8237 frames
+Preview, mid-flight recall, gate persistence and submerged footing passed
+Moth loss after 693 exposed ticks, turn safety, rekindling and retry passed
+Guarded socket recovery, creature windup, pause immunity, dash timing passed
+Checked 35280 shoreline and stepping-stone previews
+Full run: analogue aim, no leaves + shortcut, uninterrupted, 225 points, 21587 ticks plus detours, 357 whole active seconds
+Full run: 8-way aim, no leaves + shortcut, uninterrupted, 225 points, 21587 ticks plus detours, 357 whole active seconds
+Full run: analogue aim, 3 leaves + long way, uninterrupted, 225 points, 21053 ticks plus detours, 398 whole active seconds
+Full run: analogue aim, no leaves + shortcut, checkpoint reloads, 225 points, 21503 ticks plus detours, 348 whole active seconds

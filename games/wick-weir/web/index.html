@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b31">
+<title>Wick &amp; Weir</title>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+html,body{margin:0;background:#102b31;color:#ffe3ac;font:600 18px system-ui}
+#canvas{display:block;position:fixed;left:0;top:0;outline:none;width:100vw!important;height:100vh!important;height:100dvh!important;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#safe{position:fixed;pointer-events:none;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#102b31;pointer-events:none;gap:1rem}
+img{margin:auto;image-rendering:pixelated;border-radius:18px}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Wick and Weir. Press Enter to start, or use the on-screen controls."></canvas>
+<div id="safe"></div>
+<div id="loading"><img alt="" src="icon.png" width="88" height="88"><span id="status">Lighting the cottage&hellip;</span></div>
+<script src="touch.js?v=2"></script>
+<script>
+const surface=document.getElementById("canvas");
+var Module={canvas:surface,onAbort:()=>document.getElementById('status').textContent='Could not load the village. Reload to try again.'};
+let ready=false;
+const recover=()=>{for(const d of window.miniaudio?.devices||[]){
+  const ctx=d?.webaudio;
+  if(ctx&&ctx.state!=='running'&&!document.hidden)ctx.resume().catch(()=>{});
+}};
+function unlock(){Module._wwAudio();recover()}
+bindArcadeInput(surface,{
+  ready:()=>ready,unlock,recover,
+  interrupt:blur=>Module._wwInterrupt(blur),
+  point:(...args)=>Module._wwPointer(...args)
+});
+function wickBind(){
+  ready=true;
+  document.getElementById("loading").remove();
+  window.addEventListener('keydown',e=>{
+    if(!e.metaKey&&!e.altKey&&!e.ctrlKey&&['Space','Enter','ArrowDown','ArrowRight','ArrowLeft','ArrowUp','KeyJ','KeyE','KeyW','KeyA','KeyS','KeyD','KeyQ','KeyR','Escape','F1','F2','F3','F4','F5','F6'].includes(e.code)){
+      e.preventDefault(); if(!e.repeat)unlock()
+    }
+  },true);
+}
+if(!surface.getContext('webgl2',{alpha:false,antialias:false,depth:true})){
+  document.getElementById('status').textContent='Enable WebGL 2 to play Wick & Weir.';
+}else{
+  const game=document.createElement('script');game.src='wick.js?v=2';game.onerror=Module.onAbort;document.body.append(game);
+}
+</script>
+</body>
+</html>

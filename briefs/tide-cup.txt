@@ -1,0 +1,2 @@
+Play a first-to-three pier tennis match as a headband-wearing otter against a coral crab.
+Build a sunlit floating court with team colors, deck planks, vivid blue water and cheering flags. Let the player move up and down, automatically return nearby balls, Dive toward the projected landing and time a Smash to beat a moving opponent. Show an intercept ring, score and recovery windows without relying on audio. Include bank shots, a retry after a loss and a full winning replay.

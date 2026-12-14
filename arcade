@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Single entry point for the arcade. Host tools only. Gameplay lives in C++."""
+from pathlib import Path
+import argparse
+import functools
+import json
+import http.server
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'tools'))
+from generate import author, FILES, SKILL
+from cartridge import verify, embed, font
+
+if Path('/Library/Developer/CommandLineTools').is_dir():
+    os.environ.setdefault('DEVELOPER_DIR','/Library/Developer/CommandLineTools')
+GAMES=ROOT/'games'
+BUILD=ROOT/'build'
+
+
+def validate(slug):
+    if not re.fullmatch('[a-z][a-z0-9-]{0,39}',slug):
+        raise ValueError('Use a lowercase slug with digits or dashes.')
+    return GAMES/slug
+
+
+def create(args):
+    game=validate(args.slug)
+    if args.slug=='all':raise ValueError('The name all is reserved.')
+    if game.exists():raise ValueError('Game already exists. Choose a new slug.')
+    (BUILD/'drafts').mkdir(parents=True,exist_ok=True)
+    scratch=Path(tempfile.mkdtemp(prefix=args.slug+'-',dir=BUILD/'drafts'))
+    repair=''
+    for attempt in range(args.repairs+1):
+        draft=scratch/str(attempt)
+        print(f'Writing {draft} with {args.engine}',flush=True)
+        try:
+            author(args.engine,args.concept,draft,repair,renderer=args.renderer)
+            if args.draft_only:
+                print('Source only. Review the files in',draft)
+                return
+            verify(draft,draft/'check')
+            break
+        except (KeyError,ValueError,TypeError,IndexError,subprocess.TimeoutExpired) as err:
+            if attempt>=args.repairs or not (draft/'response.txt').exists():raise
+            print('Requesting a correction for',err,flush=True)
+            diagnostic=str(err).replace(str(ROOT),'<project>').replace(str(Path.home()),'<home>')
+            repair=(draft/'response.txt').read_text()+'\nCheck failed:\n'+diagnostic[:2300]
+    install(draft,game)
+
+
+def install(draft,game):
+    game.mkdir()
+    for name in FILES+['creation.json']:
+        shutil.copyfile(draft/name,game/name)
+    slug=game.name
+    (game/'README.md').write_text(
+        '# '+json.loads((game/'meta.json').read_text())['title']+
+        '\n\n[Design, controls and walkthrough](DESIGN.md) · [Creation record](creation.json)\n\n'
+        'From the arcade root run \x60./arcade build '+slug+' --target both\x60, then '
+        '\x60./arcade play '+slug+' --target web\x60 or \x60./arcade play '+slug+' --target mac\x60.\n\n'
+        'Edit game.hpp for rules, art.json for sprites and meta.json for colors, labels and the proof. '
+        'Run \x60./arcade test '+slug+'\x60 after edits. See the [kit guide](../../README.md).\n')
+
+
+def compile_game(slug,target):
+    game=validate(slug)
+    if not game.is_dir():raise ValueError('Unknown game '+slug)
+    wick=slug=='wick-weir'
+    if not wick:verify(game,BUILD/slug/'check')
+    if target=='test':
+        if wick:
+            run(['c++','-std=c++20','-O2','-Isrc','tests/sim.cpp','src/game.cpp','-o',str(BUILD/'wick-sim')],game)
+            run([str(BUILD/'wick-sim')],game)
+        return
+    for platform in (['mac','web'] if target=='both' else [target]):
+        if not wick:
+            out=BUILD/slug/platform
+            embed(game,out)
+            font(out)
+        run(['bash','tools/compile.sh',slug,platform],ROOT)
+
+
+def run(cmd,where):
+    subprocess.run(cmd,cwd=where,check=True)
+
+
+def package_apps(slugs):
+    # Stage only the apps built for this invocation. Preserve macOS metadata.
+    folder=ROOT/'dist/all'
+    folder.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder) as scratch:
+        apps=Path(scratch)/'apps'
+        apps.mkdir()
+        for slug in slugs:
+            app=slug+'.app'
+            run(['ditto',str(ROOT/'dist'/slug/app),str(apps/app)],ROOT)
+        package=Path(scratch)/'mac.zip'
+        run(['ditto','-c','-k',str(apps),str(package)],ROOT)
+        package.replace(folder/'mac.zip')
+    print('Apple Silicon collection in dist/all/mac.zip')
+
+
+class ArcadePreview(http.server.SimpleHTTPRequestHandler):
+    """Serve the lesson with the byte ranges mobile video players request."""
+
+    def do_GET(self):
+        request = self.headers.get('Range', '')
+        movie = Path(self.directory) / 'tutorial.mp4'
+        match = re.fullmatch(r'bytes=(\d+)-(\d*)', request)
+        if (not match or self.path.split('?', 1)[0] != '/tutorial.mp4'
+                or not movie.is_file()):
+            return super().do_GET()
+        size = movie.stat().st_size
+        start = int(match[1])
+        end = min(int(match[2]) if match[2] else size - 1, size - 1)
+        if start > end:
+            self.send_response(416)
+            self.send_header('Content-Range', f'bytes */{size}')
+            self.end_headers()
+            return
+        remaining = end - start + 1
+        self.send_response(206)
+        self.send_header('Accept-Ranges', 'bytes')
+        self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+        self.send_header('Content-Length', str(remaining))
+        self.send_header('Content-Type', 'video/mp4')
+        self.end_headers()
+        with movie.open('rb') as stream:
+            stream.seek(start)
+            try:
+                while remaining:
+                    chunk = stream.read(min(remaining, 65536))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # A seek or closing the lesson cancels pending requests.
+
+
+def launch(args):
+    game=validate(args.slug)
+    folder=ROOT/'dist'/game.name
+    mac=args.target=='mac'
+    if args.slug=='all':
+        if mac:raise ValueError('Select a game to launch on Mac.')
+        from gallery import assemble
+        slugs=games()
+        for slug in slugs:
+            if not (ROOT/'dist'/slug/'web/index.html').is_file():compile_game(slug,'web')
+        assemble(slugs)
+    item=folder/(game.name+'.app' if mac else 'web/index.html')
+    if not item.exists():compile_game(game.name,args.target)
+    if mac:
+        run(['open',str(item)],ROOT)
+        return
+    handler=functools.partial(ArcadePreview,directory=str(item.parent))
+    with http.server.ThreadingHTTPServer((args.host,args.port),handler) as server:
+        print(f'Playing {game.name} at http://{args.host}:{server.server_port}/',flush=True)
+        server.serve_forever()
+
+
+def games():
+    return [g.name for g in sorted(GAMES.iterdir()) if g.is_dir() and
+            (g.name=='wick-weir' or (g/'game.hpp').is_file()) and validate(g.name)]
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cmd=cli.add_subparsers(dest='verb',required=True)
+    for verb in ['new','build','play','test']:
+        p=cmd.add_parser(verb)
+        p.add_argument('slug')
+        if verb=='new':
+            p.add_argument('concept')
+            p.add_argument('--engine',choices=['codex','claude'],default='codex')
+            p.add_argument('--renderer',choices=['isometric','2.5d'],default='isometric',
+                           help='fixed pixel board or rotating orthographic world with 3D meshes')
+            p.add_argument('--draft-only',action='store_true',help='save a draft without compiling or executing it')
+            p.add_argument('--repairs',type=int,choices=[0,1,2],default=1)
+        if verb=='play':
+            p.add_argument('--host',default='127.0.0.1')
+            p.add_argument('--port',default=8787,type=int)
+            p.add_argument('--target',choices=['mac','web'],default='web')
+        elif verb!='test':
+            p.add_argument('--target',choices=['mac','web','both'],default='web')
+    cmd.add_parser('install-skill')
+    args=cli.parse_args()
+    BUILD.mkdir(exist_ok=True)
+    if args.verb=='install-skill':
+        for host in ('.codex','.claude'):
+            link=Path.home()/host/'skills'/SKILL.name
+            link.parent.mkdir(exist_ok=True,parents=True)
+            if link.resolve()!=SKILL.resolve():
+                if link.exists() or link.is_symlink():raise ValueError(f'Won’t overwrite {link}')
+                link.symlink_to(SKILL,target_is_directory=True)
+            print(link)
+        return
+    if args.verb=='play':return launch(args)
+    if args.verb=='new':
+        create(args)
+        if args.draft_only:return
+    slugs=games() if args.slug=='all' else [args.slug]
+    for slug in slugs:compile_game(slug,'test' if args.verb=='test' else args.target)
+    if args.verb=='build' and args.slug=='all':
+        if args.target!='web':
+            package_apps(slugs)
+        if args.target!='mac':
+            from gallery import assemble
+            assemble(slugs)
+
+
+if __name__=='__main__':
+    try:main()
+    except KeyboardInterrupt:pass
+    except (ValueError,RuntimeError,OSError,KeyError,TypeError,IndexError,subprocess.SubprocessError) as exc:
+        sys.exit(str(exc))

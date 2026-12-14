@@ -1,0 +1,11 @@
+{
+  "engine": "claude",
+  "model": "claude-opus-5-5",
+  "concept_sha256": "a92d0e1e7ed6c3e29d85a351b82ddcbcdce89f68a857c70f8b812009916fcbda",
+  "renderer": "2.5d",
+  "contract": 2,
+  "repair": false,
+  "request_sha256": "568cf4e523ecd1f193814b90e1cb58199d43638950f47cac797a11cad453acba",
+  "skill_sha256": "5083167736c682dec21b9043f75031ecf39369976624c4f2096219e7c4662a10",
+  "response_sha256": "820295bc7734a2c7ae46b08aeeabb71aad0eda86c9b3005696460be7e6c352c0"
+}

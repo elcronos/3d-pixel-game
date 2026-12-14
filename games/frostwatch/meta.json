@@ -1,0 +1,11 @@
+{
+  "renderer": "2.5d",
+  "title": "Frostwatch",
+  "tagline": "Keep the signal fire lit for 65 seconds until dawn",
+  "a": "Feed",
+  "b": "Warm",
+  "sky": "#334479",
+  "horizon": "#DD99AF",
+  "accent": "#FFBE68",
+  "solution": "L90 R90 A A .855 R90 L90 A A .620 D75 U75 A A .700 L90 R90 A A .1200"
+}

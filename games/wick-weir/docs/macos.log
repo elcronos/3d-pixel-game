@@ -1,0 +1,6 @@
+WARNING: GLFW: No monitor, using requested dimensions
+INFO:     > Renderer: Apple M1 Max
+INFO:     > Version:  4.1 Metal - 91.7
+Area 1 reached on frame 3533, gates 0
+Area 2 reached on frame 9048, gates 0
+Native replay PASS | checkpoint reload 1 | frame 22059 | waypoint 225 | area 2 | player 18.62 -58.90 | beacons 7 | phase 2

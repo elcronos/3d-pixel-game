@@ -1,0 +1,43 @@
+Chromium 160.0.8195.19 http://127.0.0.1:8765/?test=1
+Starting live
+PASS live
+Starting keyboard
+PASS keyboard
+Starting blocked
+PASS blocked
+Starting touch
+PASS touch
+Starting journey
+waypoint 1 3 1 throw 4 -3
+waypoint 13 27 -15 throw -4 3
+waypoint 25 -13 -34 throw -4 -3
+waypoint 34 -25.5 -13 interact
+waypoint 36 -30 -11 interact
+waypoint 39 -2 -9 throw 0 1
+waypoint 43 -2 -9 throw 4 -4
+waypoint 55 27 -27 throw -1 0
+waypoint 59 27 -27 throw 4 3
+waypoint 68 35 -5 throw -4 -3
+waypoint 75 19 5 throw 1 0
+waypoint 79 19 5 throw -5 1
+waypoint 83 17 2 throw -4 -4
+waypoint 95 -27 -20.5 interact
+waypoint 97 -34 -24 interact
+waypoint 100 -25 31 throw -1 0
+waypoint 104 -25 31 throw 4 -4
+waypoint 109 -6 26 throw -1 0
+waypoint 118 27 31 throw 4 4
+waypoint 130 37.5 4 throw 1 0
+waypoint 134 37.5 4 throw -4.5 -4
+waypoint 149 -10 2 throw 1 0
+waypoint 153 -10 2 throw -4 -4
+waypoint 169 -18 -28 throw 5 -4
+waypoint 179 21 -32 throw -1 0
+waypoint 186 35 -28 throw -1 0
+waypoint 190 35 -28 throw 4 4
+waypoint 206 74 -59 throw 1 0
+waypoint 210 74 -59 throw -5 4
+waypoint 222 26.5 -58 interact
+waypoint 225 18.5 -59 interact
+Finished 225 waypoints 25 throws 19697 ticks since last boot
+PASS journey

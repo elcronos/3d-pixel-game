@@ -1,0 +1,9 @@
+{
+  "engine": "codex",
+  "model": "gpt-6.3-astra",
+  "concept": "Floe Post. Make an original thoughtfully designed slide-until-stopped logistics puzzle starring a charming black and white courier penguin with a chunky orange dispatch satchel and windblown vermilion scarf. Each arrow slides across a chain of ice. Collect and deliver mail at distinct destinations. Use A and B for useful abilities like undo and restart. Three increasingly clever solvable boards with distinct geography, no timer. Beautiful cold violet ice edges, milky aqua snow, polar bay, stamped public post boxes and graphic red accents. Animate the actual glide. Support a fast replay by allowing any fresh direction to immediately finish the prior visual glide. Teach with short, contextual HUD hints. Title Floe Post. At least 6 sprites including a really expressive southern penguin with convincing feet, beak and scarf. Avoid a trivial win. Make the replay exact.",
+  "contract": 1,
+  "repair": false,
+  "skill_sha256": "95f8fe55cad1212abdcc4ca04d8429f73a1b799f00f5a2c8bd7ae78180e5295e",
+  "response_sha256": "fc3261d7eedc800beba15425b6c1fafc9a9019ab208b7643d734cf0e26a419ad"
+}

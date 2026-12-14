@@ -1,0 +1,114 @@
+[
+  [
+    "comet-rally",
+    "START HERE",
+    "Make your own|pixel game.",
+    "Race a rival across|three skyways.",
+    "3D Pixel Game    /    C++20 + raylib",
+    "If you've ever wanted to make a simple pixel game, now's the time. No excuses! Let's build one you can actually play."
+  ],
+  [
+    "wick-weir",
+    "THE STARTING POINT",
+    "A lantern|and a choice.",
+    "Carry it for light.|Throw it as a lure.",
+    "Wick & Weir    /    The original adventure",
+    "It started with Wick and Weir. Your lantern reveals hidden paths, but light attracts moths. Throw it, and suddenly the same tool becomes a distraction."
+  ],
+  [
+    "sprout-cafe",
+    "01   /   THE BRIEF",
+    "Start with|one decision.",
+    "Deliver the pie?|Pay a runner?",
+    "On any game card, choose Prompt to see the original brief.",
+    "Give the player one interesting decision. In Sprout Cafe, you can deliver a pie yourself or pay a runner and keep cooking. Open Prompt to see how that idea was described."
+  ],
+  [
+    "floe-post",
+    "02   /   TRY A GAME",
+    "Run a local|example.",
+    "From the repository,|start the web server.",
+    "./arcade play floe-post",
+    "Clone the repository and follow the setup in the readme. Then run arcade play floe post, and open the local address it prints. Try delivering the red letter."
+  ],
+  [
+    "gust-and-gable",
+    "03   /   CHOOSE A VIEW",
+    "Board or|3D world?",
+    "Isometric fixes the view.|2.5D lets you turn it.",
+    "--renderer 2.5d      or      --renderer isometric",
+    "Use isometric for a board you can read at a glance. Choose two and a half D for solid buildings, camera turns, and sprites that disappear behind trees."
+  ],
+  [
+    "velvet-heist",
+    "04   /   THE SKILL",
+    "Describe a|new game.",
+    "Give it a hero, a goal|and a way to fail.",
+    "./arcade install-skill",
+    "Install the skill to use it inside Codex or Claude Code. For example, ask for a cat who steals stars, avoids moon owls, and has four turns of invisibility."
+  ],
+  [
+    "ember-vale",
+    "05   /   GENERATE",
+    "One command.|Two targets.",
+    "Use a new folder name.|Choose Claude or Codex.",
+    "./arcade new fox --engine claude --renderer 2.5d --target both \"A fox RPG\"",
+    "Or use this single command. It sends your idea and the game rules to the selected model. On a Mac with both toolchains, the target both option builds a Mac app and a website."
+  ],
+  [
+    "moss-vault",
+    "06   /   INSIDE THE KIT",
+    "Change the|rules.",
+    "game.hpp   •   logic|art.json   •   sprites|meta.json   •   settings",
+    "games/moss-vault/game.hpp",
+    "Open the generated folder. Edit the C plus plus header for game rules, the art file for pixel clusters, and the metadata for colors and the winning route."
+  ],
+  [
+    "cloudbound",
+    "07   /   GAME FEEL",
+    "Make a jump|feel fair.",
+    "Buffer an early press.|Forgive a late one.",
+    "lib/iso/motion.hpp     •     iso::motion::Jump",
+    "The shared motion code remembers an early jump press. It also gives you six ticks of grace after leaving a ledge. That's a tenth of a second to make the jump."
+  ],
+  [
+    "tide-cup",
+    "08   /   TEST",
+    "Replay a|winning run.",
+    "Use real inputs.|Test a miss and retry.",
+    "./arcade test tide-cup",
+    "Run arcade test with your game's name. A replay feeds ordinary inputs into the same simulation. A winning run proves the route works. You still need to try losing, and starting over."
+  ],
+  [
+    "neon-tides",
+    "09   /   REVIEW",
+    "Test with|both thumbs.",
+    "One drum per side.|Read the shape, too.",
+    "Claude Opus 5.5    /    Neon Tides",
+    "Claude wrote Neon Tides. During review, we replaced the movement control with a drum on each side of the screen. The sun and moon have different shapes, so you can play on mute."
+  ],
+  [
+    "frostwatch",
+    "10   /   REFINE",
+    "Can you see|the hero?",
+    "Check dark scenes,|bright snow and motion.",
+    "python3 tools/critic.py games/frostwatch/art.json",
+    "Run the art critic, then look at the game yourself. Can you pick out the hero against bright snow? In Frostwatch we moved the flame so it wouldn't hide the player."
+  ],
+  [
+    "chime-grove",
+    "11   /   SHARE",
+    "Publish the|web build.",
+    "Serve the folder over|HTTP, or use Pages.",
+    "./arcade build all --target web",
+    "Build the collection for the web. The output folder contains the loader, the artwork, and the compiled game. You can put that static site on GitHub Pages."
+  ],
+  [
+    "comet-rally",
+    "YOUR TURN",
+    "Pick a game.|Change a rule.",
+    "Tested on Codex|and Claude Code.",
+    "github.com/elcronos/3d-pixel-game",
+    "This kit was tested with Codex and Claude. Pick a game in the arcade, copy the prompt, then change just one rule. What would make you want to play again?"
+  ]
+]

@@ -1,0 +1,11 @@
+# Engineering references in this repository
+
+Select `--renderer 2.5d` for three-dimensional environments with pixel actors, a moving view or depth occlusion. Use `--renderer isometric` for a fixed diamond board. Both modes run author-defined C++20 gameplay, audio, display and touch input.
+
+* Read [the world contract](contract-25d.md) before editing a 2.5D game. Use the same terrain data for collision and rendering. Describe prop footprints in game code. The mesh library is visual. Recheck the center of each large prop, its adjoining cells and any walkable archways after turns.
+* See lib/iso/world.hpp for cutout actors, contact shadows, dynamic lights and the contour pass, lib/iso/orbit.hpp for the camera, and lib/iso/MESHES.md for modeled assets. Use tests/world.cjs and tests/world_probe.cpp for renderer checks. Compare shots with and without contours and check the hero behind an opaque object. Verify no movement occurs on rotation alone.
+
+* Read games/wick-weir/src/render.cpp for the low-resolution target, camera-space quantization, depth breaks, cutouts and contact shadows. Read src/scenery.cpp for modeled terrain and buildings. Read tools/actors.py and tools/tiles.py for original directional animation and palette work.
+* Reuse lib/touch.js before loading Emscripten. Route each changed contact to one owner. Convert CSS coordinates with the current bounding rectangle and actual backing dimensions. Avoid duplicate touch and pointer streams. Use lib/iso/stick.hpp. A press inside the ring chooses a direction, outside it defines a new center. Sample once per fixed step. End one finger without canceling the other, clear everything on interruption, never launch an interrupted aim. See games/wick-weir/tests/live-touch.cjs for normal-frame regression tests.
+* Keep simulation at 60 Hz, with an accumulator bounded after a suspended tab. Pixel-lock only the final view. Draw UI at framebuffer resolution. Compare slow pans and actual occlusion in games/wick-weir/docs. On phones test rotation during an action, home indicators, tab return, multitouch and reload on hardware when available.
+* For an original large world, change level data, sprite silhouettes, feedback and verbs first. Keep game.cpp independent of rendering. Use repeatable input routes such as tests/sim.cpp. Never infer a playable ending from compilation alone.

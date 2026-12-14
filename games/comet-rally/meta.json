@@ -1,0 +1,11 @@
+{
+  "renderer": "2.5d",
+  "title": "Comet Rally",
+  "tagline": "Beat Violet across three skyways",
+  "a": "Boost",
+  "b": "Brake",
+  "sky": "#172453",
+  "horizon": "#ED7EA6",
+  "accent": "#54F8EC",
+  "solution": "A .89 A U14 U9 U6 .71 A .17 D11 D10 D9 D7 .17 D12 .17 D9 .17 A .35 U16 U11 .61 D9 A D8 .17 D15 .35 A .35 U20 U18 U13 A U6 .17 U14 .71 A D11 D6 .17 D15 D8 .58 U9 U7 A .17 U15 .17 D13 D9 .17 D10 .17 A .17 D11 D7 .17 D15 U7 A U13 U9 U6 .17 U14 U10 U6 .17 A U6 .17 D10 D7 .17 D12"
+}

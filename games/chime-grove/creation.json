@@ -1,0 +1,9 @@
+{
+  "engine": "claude",
+  "model": "claude-opus-5-5",
+  "concept": "Chime Grove. Make a real-time musical garden arcade game. You are a little traveling mouse conductor with huge ears, a plum cape, leaf hat and baton tending singing flowers. Play short melodic phrases by visiting specific flowers in their glowing order, tapping A to chime, as beats or pulses travel through a lush terraced garden. B provides a useful recovery or time tool. Use the pentatonic tones, visible pulsing cues, kinetic feedback and forgiving timing. A sequence with several escalating phrases, real pressure, a loss, and a clean win. No sliding penguins or postal mechanics. Beautiful lush botanical woodland valley, apricot warm light, dewy mint and spring blossoms with sculpted sprite clusters. At least 7 intentional sprites. Champion a bold expressive mouse character. Exact input proof with generous time windows. Title Chime Grove.",
+  "contract": 1,
+  "repair": false,
+  "skill_sha256": "95f8fe55cad1212abdcc4ca04d8429f73a1b799f00f5a2c8bd7ae78180e5295e",
+  "response_sha256": "f9d57da45b786642740f8e33e5570090de28f9a44bfa1e55ccc904df2c39e1f4"
+}

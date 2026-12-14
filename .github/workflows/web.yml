@@ -1,0 +1,70 @@
+name: Browser packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: Game slug or all
+        default: all
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GAME: ${{ inputs.game || 'all' }}
+      EM_VERSION: '4.0.23'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check cartridge tools
+        run: |
+          python3 -m unittest discover -s tests
+          bash tests/kit.sh
+      - name: Install pinned Emscripten
+        run: |
+          git clone --depth 1 --branch "$EM_VERSION" https://github.com/emscripten-core/emsdk.git build/emsdk
+          build/emsdk/emsdk install "$EM_VERSION"
+          build/emsdk/emsdk activate "$EM_VERSION"
+      - name: Build static games
+        run: ./arcade build "$GAME" --target web
+      - name: Check static archives
+        run: |
+          for package in dist/*/web.zip; do
+            unzip -tq "$package"
+            unzip -Z1 "$package" | grep -Fx index.html
+            if [[ "$package" == dist/all/web.zip ]]; then
+              for standalone in dist/*/web.zip; do
+                [[ "$standalone" == "$package" ]] && continue
+                game=$(basename "$(dirname "$standalone")")
+                unzip -Z1 "$package" | grep -E "^${game}/[^/]+\\.wasm$"
+              done
+            else
+              unzip -Z1 "$package" | grep -E '^[^/]+\.wasm$'
+            fi
+          done
+      - name: Play browser games
+        if: env.GAME == 'all'
+        run: |
+          npm install --prefix build/browser-tests playwright@1.66.0
+          build/browser-tests/node_modules/.bin/playwright install --with-deps chromium webkit
+          export NODE_PATH="$PWD/build/browser-tests/node_modules"
+          for game in games/*/meta.json; do node tests/browser.cjs "$(basename "$(dirname "$game")")"; done
+          node tests/genre_failures.cjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: static-web
+          path: dist/*/web.zip
+          if-no-files-found: error
+          compression-level: 0

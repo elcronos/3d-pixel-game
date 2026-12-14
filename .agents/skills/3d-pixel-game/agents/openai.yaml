@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Pixel Game"
+  short_description: "Create and critique C++ isometric and 2.5D games"
+  default_prompt: "Use $3d-pixel-game to make and playtest an original 2.5D pixel game for Mac and the browser."

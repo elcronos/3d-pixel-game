@@ -1,0 +1,12 @@
+{
+  "controls": "duet",
+  "background": "moonsea",
+  "title": "Neon Tides",
+  "tagline": "Drum sun and moon glyphs to keep the starfish dancing",
+  "a": "Sun",
+  "b": "Moon",
+  "sky": "#0E1238",
+  "horizon": "#2A6F9E",
+  "accent": "#FFD45E",
+  "solution": ".88 A .42 B .42 A .42 B .42 A .42 B .42 A .42 B .42 A .42 B .42 A .42 B .42 A .42 A .42 B .42 B .42 A .42 A .42 B .42 B .42 A .42 A .42 B .42 B .42 A .42 B .42 B .42 A .42 B .42 A .42 A .42 B .42 A .42 B .42 B .42 A .60"
+}

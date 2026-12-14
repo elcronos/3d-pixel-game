@@ -1,0 +1,18 @@
+WebKit 27.2
+WebGL: non-portable extension enabled: WEBGL_polygon_mode
+INFO:     > Renderer: WebKit WebGL
+INFO:     > Version:  OpenGL ES 3.0 (WebGL 2.0)
+INFO:     > GLSL:     OpenGL ES GLSL ES 3.00 (WebGL GLSL ES 3.00)
+WebGL: non-portable extension enabled: WEBGL_polygon_mode
+INFO:     > Renderer: WebKit WebGL
+INFO:     > Version:  OpenGL ES 3.0 (WebGL 2.0)
+INFO:     > GLSL:     OpenGL ES GLSL ES 3.00 (WebGL GLSL ES 3.00)
+PASS WebKit boot, touch play, Web Audio context, save and portrait switch
+Desktop WebKit 27.2
+Interaction 34 area 0 beacons 1 frame 3631
+Interaction 36 area 1 beacons 1 frame 3737
+Interaction 95 area 1 beacons 3 frame 9363
+Interaction 97 area 2 beacons 3 frame 9610
+Interaction 222 area 2 beacons 7 frame 22855
+Interaction 225 area 2 beacons 7 frame 23061
+PASS keyboard-only campaign and Play Again: 225 waypoints, 25 throws, 23061 fixed ticks

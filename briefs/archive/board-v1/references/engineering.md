@@ -1,0 +1,8 @@
+# Engineering references in this repository
+
+Start with a cartridge for a compact board. All its rules are real C++ and can be changed independently of the engine. The common code in lib/iso handles projection, paint ordering, audio and input. A larger 3D scene can start from games/wick-weir instead.
+
+* Read games/wick-weir/src/render.cpp for the low-resolution target, camera-space quantization, depth breaks, cutouts and contact shadows. Read src/scenery.cpp for modeled terrain and buildings. Read tools/actors.py and tools/tiles.py for original directional animation and palette work.
+* Reuse lib/touch.js before loading Emscripten. Route each changed contact to one owner. Convert CSS coordinates with the current bounding rectangle and actual backing dimensions. Avoid duplicate touch and pointer streams. Use lib/iso/stick.hpp. A press inside the ring chooses a direction, outside it defines a new center. Sample once per fixed step. End one finger without canceling the other, clear everything on interruption, never launch an interrupted aim. See games/wick-weir/tests/live-touch.cjs for normal-frame regression tests.
+* Keep simulation at 60 Hz, with an accumulator bounded after a suspended tab. Pixel-lock only the final view. Draw UI at framebuffer resolution. Compare slow pans and actual occlusion in games/wick-weir/docs. On phones test rotation during an action, home indicators, tab return, multitouch and reload on hardware when available.
+* For an original large world, change level data, sprite silhouettes, feedback and verbs first. Keep game.cpp independent of rendering. Use repeatable input routes such as tests/sim.cpp. Never infer a playable ending from compilation alone.

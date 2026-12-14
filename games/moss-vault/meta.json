@@ -1,0 +1,12 @@
+{
+  "renderer": "isometric",
+  "background": "cavern",
+  "title": "Moss Vault",
+  "tagline": "Fetch a key and escape on each of three floors",
+  "a": "Stun",
+  "b": "Seed",
+  "sky": "#483660",
+  "horizon": "#59C4AA",
+  "accent": "#DDF27A",
+  "solution": "DADRRDDRRRARUURRUUDADDDBDDLLLBALDDRRRR ARRDDDDDDALLDDUURRADDRRRRRR ARRDDRRUUARRRRDDDDADDDBD"
+}

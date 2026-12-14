@@ -1,0 +1,11 @@
+{
+  "renderer": "2.5d",
+  "title": "Ember Vale",
+  "tagline": "Clear three shrines. Grow your magic each time.",
+  "a": "Pulse",
+  "b": "Veil",
+  "sky": "#5F5184",
+  "horizon": "#F79883",
+  "accent": "#FFD15E",
+  "solution": "R45 A130 .25 A R165 A130 .25 A R165 B A185 B A300"
+}

@@ -1,0 +1,11 @@
+{
+  "renderer": "2.5d",
+  "title": "Velvet Heist",
+  "tagline": "Slip past the moon owls and carry three stars home",
+  "a": "Cloak",
+  "b": "Wait",
+  "sky": "#443F80",
+  "horizon": "#FEA887",
+  "accent": "#FFD478",
+  "solution": "A RRRR UUU DD RR A RRRR DD UU RRRRR BBB RRR A RR UUU A DDD RRR"
+}

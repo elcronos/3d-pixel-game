@@ -1,0 +1,11 @@
+{
+  "renderer": "isometric",
+  "title": "Sprout Cafe",
+  "tagline": "Pick berries, bake pies and earn 20 coins by closing",
+  "a": "Work",
+  "b": "Runner",
+  "sky": "#7BCAE0",
+  "horizon": "#F7E7A4",
+  "accent": "#FFD779",
+  "solution": "A U L A R R R A B B A U U A D D D L L A U L A R R R A B B A U U A D D D L L A U L A R R R A B B A U U A"
+}

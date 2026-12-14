@@ -1,0 +1,11 @@
+{
+  "renderer": "2.5d",
+  "title": "Tide Cup",
+  "tagline": "Meet the ring and smash past the crab",
+  "a": "Smash",
+  "b": "Dive",
+  "sky": "#FFE5B6",
+  "horizon": "#EF8477",
+  "accent": "#FFD95E",
+  "solution": "A .153 B .48 A .160 A .153 B .48 A .160 A .153 B .48 A .100"
+}

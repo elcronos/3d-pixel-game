@@ -1,0 +1,53 @@
+name: Apple Silicon packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: Game slug or all
+        default: all
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 40
+    env:
+      GAME: ${{ inputs.game || 'all' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check cartridge tools
+        run: |
+          python3 -m unittest discover -s tests
+          bash tests/kit.sh
+      - name: Build and sign app bundles
+        run: ./arcade build "$GAME" --target mac
+      - name: Check simulation and archives
+        run: |
+          if [[ -d games/wick-weir/build/native ]]; then
+            ctest --test-dir games/wick-weir/build/native --output-on-failure
+          fi
+          if [[ -d build/gust-and-gable/mac ]]; then
+            cmake --build build/gust-and-gable/mac --target world_probe
+            build/gust-and-gable/mac/world_probe build/orchard-depth
+          fi
+          for package in dist/*/mac.zip; do
+            unzip -tq "$package"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apple-silicon
+          path: dist/*/mac.zip
+          if-no-files-found: error
+          compression-level: 0
