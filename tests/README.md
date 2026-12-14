@@ -48,7 +48,7 @@ cmake --build build/gust-and-gable/mac --target world_probe
 build/gust-and-gable/mac/world_probe build/orchard-depth
 ```
 
-Each application captures frames in its supplied directory. The rotating cartridges also record matched raw and pixel views and four camera headings. The GPU probe compares a hero in front of and behind a pine, checks a tiny camera movement, and verifies raised ground and projected facing. For a release check, extract `dist/all/mac.zip` into a fresh folder with `ditto -x -k`, run `codesign --verify --deep --strict` on each app and repeat the launches from those copies.
+Each application captures frames in its supplied directory. The rotating cartridges also record matched raw and pixel views and four camera headings. The GPU probe compares a hero in front of and behind a pine, checks a tiny camera movement, and verifies raised ground and projected facing. A Mac without an accelerated OpenGL format returns exit code 77 from the probe. The workflow reports that skip explicitly and still checks the archives. All other probe errors fail the build. Run the probe on a Mac with graphics support before claiming rendering coverage. For a release check, extract `dist/all/mac.zip` into a fresh folder with `ditto -x -k`, run `codesign --verify --deep --strict` on each app and repeat the launches from those copies.
 
 ## Browser
 

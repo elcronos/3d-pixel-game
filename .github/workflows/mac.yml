@@ -40,7 +40,13 @@ jobs:
           fi
           if [[ -d build/gust-and-gable/mac ]]; then
             cmake --build build/gust-and-gable/mac --target world_probe
-            build/gust-and-gable/mac/world_probe build/orchard-depth
+            result=0
+            build/gust-and-gable/mac/world_probe build/orchard-depth || result=$?
+            if [[ "$result" == 77 ]]; then
+              echo "::warning::GPU probe skipped. This runner has no accelerated OpenGL format. Run world_probe on an OpenGL-capable Mac."
+            elif [[ "$result" != 0 ]]; then
+              exit "$result"
+            fi
           fi
           for package in dist/*/mac.zip; do
             unzip -tq "$package"

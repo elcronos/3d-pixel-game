@@ -1,5 +1,9 @@
 // Compare color buffers with and without one sprite, keeping every other
 // triangle identical. This exercises actual GPU depth, independent of HUD.
+#ifdef __APPLE__
+#define GL_SILENCE_DEPRECATION
+#include <OpenGL/OpenGL.h>
+#endif
 #include "iso/world.hpp"
 #include <cstdio>
 #include <filesystem>
@@ -8,6 +12,28 @@
 
 int main(int argc,char** argv){
     if(argc!=2)return 2;
+#ifdef __APPLE__
+    // Some virtual Macs cannot satisfy GLFW's accelerated core profile.
+    // Probe before raylib can issue GL calls against a failed window.
+    const CGLPixelFormatAttribute attrs[]{
+        kCGLPFAAccelerated,kCGLPFADoubleBuffer,
+        kCGLPFAOpenGLProfile,static_cast<CGLPixelFormatAttribute>(kCGLOGLPVersion_3_2_Core),
+        static_cast<CGLPixelFormatAttribute>(0)
+    };
+    CGLPixelFormatObj format=nullptr;
+    GLint count=0;
+    CGLError error=CGLChoosePixelFormat(attrs,&format,&count);
+    bool found=format&&count>0;
+    if(format)CGLReleasePixelFormat(format);
+    if(error==kCGLBadPixelFormat||(error==kCGLNoError&&!found)){
+        std::fprintf(stderr,"SKIP world_probe: no accelerated macOS OpenGL 3.2 core pixel format available.\n");
+        return 77;
+    }
+    if(error!=kCGLNoError){
+        std::fprintf(stderr,"FAIL world_probe: CGLChoosePixelFormat returned %d.\n",int(error));
+        return 1;
+    }
+#endif
     std::filesystem::path dest=argv[1];
     std::filesystem::create_directories(dest);
     SetConfigFlags(FLAG_WINDOW_HIDDEN);

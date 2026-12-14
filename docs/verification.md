@@ -14,6 +14,12 @@ The [genre review](genre-review.md) explains the new library and author tests. [
 | Art | The new sprite sets passed the palette and cluster checks. [Neon Tides](../games/neon-tides) shows the original and revised otter. A reviewer also flagged the repeated scenery, bright hearth and racing shoulder. Each was revised. |
 | Limits | No physical iPhone Safari or Android Chrome sign-off. Human playtime and speaker output remain unmeasured. No Intel binary or notarization. |
 
+### Public deployment
+
+The [live arcade](https://elcronos.github.io/3d-pixel-game/) was checked against the `gh-pages` snapshot `b6e3c14`. All 13 game links opened, the prompt viewer matched the original input files, and the 12 cartridge campaigns and the separate 225-waypoint village route reached their endings. All ten loss scenarios reset on retry. Each of the nine games then reached a win. These runs used local browser automation pointed at the public URLs.
+
+Chromium played the [tutorial](tutorial.md). Chromium and WebKit both read all 41 caption cues and opened the direct link. WebKit's playback clock stayed frozen on the displayless Mac, so continuous WebKit video playback remains unverified.
+
 ## 2.5D extension, 15 December 2026
 
 The fourth game, [Gust & Gable](../games/gust-and-gable/README.md), tested the new renderer and authoring contract together. From a Mac with both compilers available the launcher ran
