@@ -1,0 +1,2 @@
+Run a scarlet-scarfed cloud hare over seven suspended gardens to a blue windmill.
+Design a 2.5D platformer with real ballistic jumps, forgiving edges and buffered inputs. Add a midair Dash for wide gaps, two moving islands, three lives, lantern checkpoints, six optional coins and a safe restart. Show a sunny sky with drifting clouds, orchard trees and striped hot air balloons. Mark takeoff spots in gold and ground shadow below the hare.

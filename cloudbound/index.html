@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cloudbound</title>
+<style>
+body{background:#142238;color:#fee9b7;margin:0;font:bold 18px system-ui}
+#canvas{position:fixed;inset:0;display:block;outline:none;width:100vw!important;height:100vh!important;height:100dvh!important;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#safe{position:fixed;pointer-events:none;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Cloudbound. Tap Play or press Enter."></canvas>
+<div id="safe"></div>
+<div id="loading">Loading Cloudbound&hellip;</div>
+<script src="touch.js"></script>
+<script>
+const board=document.getElementById('canvas'), loading=document.getElementById('loading');
+var Module={canvas:board,onAbort(){loading.textContent='Could not start Cloudbound. Reload to try again.'}};
+let ready=false;
+const unlock=()=>{if(ready)Module._unlock()};
+function gameReady(){ready=true;loading.remove()}
+bindArcadeInput(board,{ready:()=>ready,unlock,recover:unlock,
+    interrupt:b=>Module._interrupt(b),point:(...a)=>Module._contact(...a)});
+window.addEventListener('keydown',e=>{
+  if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^(Arrow(Up|Down|Left|Right)|Space|Enter|Escape|Key[WASDEJKMQR]|F[1346])$/.test(e.code)){
+    e.preventDefault();if(!e.repeat)unlock();
+  }
+},true);
+if(!board.getContext('webgl2',{antialias:false,alpha:false})){
+  loading.textContent='WebGL 2 is required to play Cloudbound.';
+}else{
+  const js=document.createElement('script');js.src='game.js';js.onerror=Module.onAbort;document.body.append(js);
+}
+</script>
+</body></html>

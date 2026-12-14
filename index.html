@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Pixel Arcade · 3D Pixel Game</title>
+<style>
+@font-face{font-family:Bree;src:url(BreeSerif.ttf)}
+:root{color-scheme:dark;--paper:#fff4d9;--yellow:#ffcb68;--teal:#86e5cf;--mute:#afbed2;--bg:#101725;--card:#1d2a40}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1220px,91vw);margin:auto;padding:max(18px,env(safe-area-inset-top)) max(0px,env(safe-area-inset-right)) 56px max(0px,env(safe-area-inset-left))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;color:inherit;border:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+nav,header,.bar,footer,.line,.intro{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:6px 0 23px;border-bottom:1px solid #334058}
+.logo{display:flex;gap:11px;align-items:center;font:21px Bree,serif;letter-spacing:-.4px}
+nav a,footer a{font-size:14px;font-weight:bold;color:var(--teal)}
+nav a:hover,footer a:hover{text-decoration:underline}
+header{margin:34px 0}
+h1,h2,h3{font-family:Bree,serif;font-weight:400;margin:0;line-height:1.08}
+h1{font-size:clamp(54px,6.7vw,88px);letter-spacing:-.055em}
+h1 span,h3{color:var(--yellow)}
+p{margin:10px 0 0;color:var(--mute)}
+header p{font-size:17px}
+.intro{background:#202d45;border:1px solid #3a4962;border-radius:14px;padding:9px 18px 9px 9px;text-align:left;font-weight:700;gap:16px}
+.intro:hover{border-color:var(--yellow)}
+.intro img{width:140px;border-radius:7px;display:block}
+.intro small{display:block;font-size:12px;color:var(--yellow);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.bar{justify-content:flex-start;margin:22px 0 19px;gap:10px}
+.bar button,.close{border:1px solid #3a4962;border-radius:24px;font-size:14px;font-weight:650;color:#cfdbf2;padding:6px 16px}
+.bar button:hover,.close:hover{border-color:var(--teal)}
+.bar button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#11212e}
+#count{margin-left:auto;font-size:14px;color:var(--mute)}
+section{display:grid;gap:24px;grid-template-columns:repeat(3,minmax(0,1fr))}
+article{position:relative;display:grid;background:var(--card);border-radius:16px;box-shadow:0 5px #0a0e18;transition:transform .16s}
+article:hover{transform:translateY(-3px)}
+.game{border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.game img,.cover{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#27475b;image-rendering:pixelated}
+.body{padding:18px 21px 21px;flex:1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr auto;align-items:center}
+.tag,.mode{font:700 12px system-ui,sans-serif;letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+.mode{text-align:right;font-size:11px;color:var(--mute)}
+h2{font-size:clamp(28px,2.4vw,36px);margin-top:9px;letter-spacing:-.035em}
+h2,.body p,.body strong{grid-column:span 2}
+.body p{margin:9px 0 18px;font-size:15px;align-self:start;color:#cdd6e5}
+strong{background:var(--yellow);color:#151e32;padding:8px 22px;border-radius:8px;justify-self:start;box-shadow:0 3px #b57739;font-weight:750}
+.game:hover strong{background:#ffdf91}
+.prompt{position:absolute;bottom:19px;right:17px;padding:9px;color:#dae1ee;font-weight:650;font-size:15px}
+.prompt:before{content:'{ }';margin-right:7px;color:var(--teal);font:14px monospace}
+.prompt:hover{color:var(--yellow)}
+footer{border-top:1px solid #354058;margin-top:45px;padding:22px 0;color:var(--mute);font-size:14px}
+dialog{padding:24px;border:1px solid #4b5970;border-radius:15px;background:var(--card);color:var(--paper);width:min(740px,94vw);max-height:90dvh}
+dialog::backdrop{background:#080c17dd}
+dialog h3{font-size:30px}
+pre{font:16px/1.64 system-ui;white-space:pre-wrap;max-height:55dvh;overflow:auto;background:var(--bg);padding:16px;border-radius:10px;color:#edf0fc}
+#movie{width:min(1070px,96vw)}
+video{width:100%;display:block;margin-top:16px;max-height:70dvh}
+#raw{color:var(--teal);text-decoration:underline}
+#copy{font-weight:bold;color:var(--yellow)}
+@media(max-width:1000px){section{grid-template-columns:repeat(2,minmax(0,1fr))}.intro img{display:none}header p{font-size:15px;max-width:430px}.intro{padding:14px 18px}}
+@media(max-width:660px){section{grid-template-columns:1fr}header,footer{align-items:start;flex-direction:column}header{margin:24px 0}.intro img{display:block;width:108px}.intro{padding:7px 13px 7px 7px;width:100%;justify-content:start}nav{padding-bottom:14px}.logo{font-size:18px}.bar{gap:6px}.bar button{padding:6px 12px}#count{font-size:12px}.body{padding:17px}.prompt{bottom:14px}}
+@media(max-height:480px) and (min-width:661px){header{margin:14px 0}h1{font-size:43px}header p,nav{display:none}.bar{margin:10px 0}.intro small{display:inline;margin-right:6px}.intro{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+</style></head>
+<body><main>
+<nav><div class="logo"><svg width="32" height="30" viewBox="0 0 16 15" aria-hidden="true"><path fill="#86e5cf" d="M2 4h12v2h2v7h-2v2H2v-2H0V6h2z"/><path fill="#112132" d="M4 7h1v2h2v1H5v2H4v-2H2V9h2zm6 3h2v2h-2zm2-3h2v2h-2z"/><path fill="#ffcb68" d="M7 0h2v1h1v2H9v2H7V3H6V1h1z"/></svg>3D Pixel Game</div><a href="https://github.com/elcronos/3d-pixel-game">Source on GitHub ↗</a></nav>
+<header>
+<div><h1>Pixel <span>Arcade</span></h1><p>Play a game, read its prompt, then make your own.</p></div>
+<button id="watch" class="intro" ><img src="poster.png" alt=""><span><small>▶ Watch the tutorial</small>Build your first game</span></button>
+</header>
+<div class="bar" role="group" aria-label="Filter by view"><button aria-pressed="true">All</button><button aria-pressed="false">2.5D</button><button aria-pressed="false">Isometric</button><span id="count" aria-live="polite">13 games</span></div>
+<section aria-label="Games"><article data-mode="2.5D"><a class="game" href="comet-rally/"><img src="comet-rally.png" alt="" width="640" height="360"><div class="body"><span class="tag">Racing</span><span class="mode">2.5D</span><h2>Comet Rally</h2><p>Thread the gates and beat Violet across three skyways.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/comet-rally.txt" data-title="Comet Rally" aria-label="Read the prompt for Comet Rally">Prompt</a></article>
+<article data-mode="2.5D"><a class="game" href="ember-vale/"><img src="ember-vale.png" alt="" width="640" height="360"><div class="body"><span class="tag">Action RPG</span><span class="mode">2.5D</span><h2>Ember Vale</h2><p>Time a pulse, dodge the curses and choose your next power.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/ember-vale.txt" data-title="Ember Vale" aria-label="Read the prompt for Ember Vale">Prompt</a></article>
+<article data-mode="Isometric"><a class="game" href="sprout-cafe/"><img src="sprout-cafe.png" alt="" width="640" height="360"><div class="body"><span class="tag">Simulation</span><span class="mode">Isometric</span><h2>Sprout Cafe</h2><p>Bake pies, stir jam and keep the cafe profitable until closing.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/sprout-cafe.txt" data-title="Sprout Cafe" aria-label="Read the prompt for Sprout Cafe">Prompt</a></article>
+<article data-mode="2.5D"><a class="game" href="cloudbound/"><img src="cloudbound.png" alt="" width="640" height="360"><div class="body"><span class="tag">Platformer</span><span class="mode">2.5D</span><h2>Cloudbound</h2><p>Jump and dash across the clouds before you lose your footing.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/cloudbound.txt" data-title="Cloudbound" aria-label="Read the prompt for Cloudbound">Prompt</a></article>
+<article data-mode="2.5D"><a class="game" href="tide-cup/"><img src="tide-cup.png" alt="" width="640" height="360"><div class="body"><span class="tag">Sports</span><span class="mode">2.5D</span><h2>Tide Cup</h2><p>Dive for the ring and smash it past the crab. First to three wins.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/tide-cup.txt" data-title="Tide Cup" aria-label="Read the prompt for Tide Cup">Prompt</a></article>
+<article data-mode="Isometric"><a class="game" href="moss-vault/"><img src="moss-vault.png" alt="" width="640" height="360"><div class="body"><span class="tag">Roguelike</span><span class="mode">Isometric</span><h2>Moss Vault</h2><p>Find a key and escape three shifting floors of the vault.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/moss-vault.txt" data-title="Moss Vault" aria-label="Read the prompt for Moss Vault">Prompt</a></article>
+<article data-mode="2.5D"><a class="game" href="frostwatch/"><img src="frostwatch.png" alt="" width="640" height="360"><div class="body"><span class="tag">Survival</span><span class="mode">2.5D</span><h2>Frostwatch</h2><p>Gather fuel and keep the signal fire alive until dawn.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/frostwatch.txt" data-title="Frostwatch" aria-label="Read the prompt for Frostwatch">Prompt</a></article>
+<article data-mode="Isometric"><a class="game" href="neon-tides/"><img src="neon-tides.png" alt="" width="640" height="360"><div class="body"><span class="tag">Rhythm</span><span class="mode">Isometric</span><h2>Neon Tides</h2><p>Play the sun and moon drums at a midnight concert.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/neon-tides.txt" data-title="Neon Tides" aria-label="Read the prompt for Neon Tides">Prompt</a></article>
+<article data-mode="2.5D"><a class="game" href="velvet-heist/"><img src="velvet-heist.png" alt="" width="640" height="360"><div class="body"><span class="tag">Stealth</span><span class="mode">2.5D</span><h2>Velvet Heist</h2><p>Slip past moon owls and bring three stolen stars home.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/velvet-heist.txt" data-title="Velvet Heist" aria-label="Read the prompt for Velvet Heist">Prompt</a></article>
+<article data-mode="2.5D"><a class="game" href="wick-weir/"><img src="wick-weir.png" alt="" width="640" height="360"><div class="body"><span class="tag">Action puzzle</span><span class="mode">2.5D</span><h2>Wick &amp; Weir</h2><p>Distract the moths, open the sluices and ring the hilltop bell.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/wick-weir.txt" data-title="Wick &amp; Weir" aria-label="Read the prompt for Wick &amp; Weir">Prompt</a></article>
+<article data-mode="2.5D"><a class="game" href="gust-and-gable/"><img src="gust-and-gable.png" alt="" width="640" height="360"><div class="body"><span class="tag">Wind puzzle</span><span class="mode">2.5D</span><h2>Gust &amp; Gable</h2><p>Steer sails through the orchard and wake the windmill.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/gust-and-gable.txt" data-title="Gust &amp; Gable" aria-label="Read the prompt for Gust &amp; Gable">Prompt</a></article>
+<article data-mode="Isometric"><a class="game" href="floe-post/"><img src="floe-post.png" alt="" width="640" height="360"><div class="body"><span class="tag">Ice puzzle</span><span class="mode">Isometric</span><h2>Floe Post</h2><p>Slide between icebergs to deliver six letters across three floes.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/floe-post.txt" data-title="Floe Post" aria-label="Read the prompt for Floe Post">Prompt</a></article>
+<article data-mode="Isometric"><a class="game" href="chime-grove/"><img src="chime-grove.png" alt="" width="640" height="360"><div class="body"><span class="tag">Musical memory</span><span class="mode">Isometric</span><h2>Chime Grove</h2><p>Follow the flowers and conduct three melodies before dusk.</p><strong>Play &nbsp; ▶</strong></div></a><a class="prompt" href="prompts/chime-grove.txt" data-title="Chime Grove" aria-label="Read the prompt for Chime Grove">Prompt</a></article></section>
+<footer><span>Play in landscape on phones. Use the diagonal arrows on isometric boards.</span><a href="https://github.com/elcronos/3d-pixel-game/blob/main/briefs/README.md">Explore the original prompts ↗</a></footer>
+</main>
+<dialog id="brief" aria-labelledby="game-title"><div class="line"><h3 id="game-title"></h3><button class="close" autofocus>Close</button></div><pre tabindex="0"></pre><div class="line"><a id="raw">Open original text</a><button id="copy">Copy prompt</button></div></dialog>
+<dialog id="movie" aria-labelledby="lesson"><div class="line"><h3 id="lesson">Make a pixel game</h3><button class="close">Close</button></div><video controls playsinline preload="none"><track kind="captions" label="English" srclang="en" src="tutorial.vtt"></video></dialog>
+<script>
+const find=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+for(const b of all('.bar button')) b.onclick=()=>{
+    for(const other of all('.bar button'))other.setAttribute('aria-pressed',String(b===other))
+    for(const card of all('article'))card.hidden=b.textContent!=='All'&&card.dataset.mode!==b.textContent
+    const n=all('article:not([hidden])').length
+    find('#count').textContent=n+(n===1?' game':' games')
+}
+for(const a of all('.prompt'))a.onclick=async e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return
+    e.preventDefault()
+    try {
+        const response=await fetch(a.href)
+        if(!response.ok)throw Error()
+        find('pre').textContent=await response.text()
+        find('#game-title').textContent=a.dataset.title
+        find('#raw').href=a.href
+        find('#copy').textContent='Copy prompt'
+        find('#brief').showModal()
+        find('pre').scrollTop=0
+    }catch{location.href=a.href}
+}
+find('#copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText(find('pre').textContent);find('#copy').textContent='Copied'}
+    catch{const r=document.createRange();r.selectNodeContents(find('pre'));getSelection().removeAllRanges();getSelection().addRange(r);find('#copy').textContent='Select and copy'}
+}
+for(const close of all('.close'))close.onclick=()=>close.closest('dialog').close()
+const player=find('video')
+find('#watch').onclick=()=>{find('#movie').showModal();if(!player.src)player.src='tutorial.mp4';player.play().catch(()=>{})}
+find('#movie').onclose=()=>player.pause()
+if(location.hash==='#tutorial'&&!find('#watch').hidden)find('#watch').click()
+</script></body></html>
