@@ -19,6 +19,7 @@ For `tests/browser.cjs`, pass one or several case names to run a subset. Set TRA
 
 * **live** uses the normal URL, first-interaction Web Audio, the browser frame loop, keyboard menus, storage and Continue.
 * **keyboard** covers first-interaction Web Audio, walking, throwing, recalling, the first sluice, a page reload, camera turns, dash, clicks, pause, and both framebuffer modes.
+* **porch** replays the Cottage Green walk and samples the visible hat in three frames. The lamplighter should stay visible in front of the cottage, disappear behind the foreground pine, then reappear.
 * **blocked** denies access to localStorage and checks that play still works.
 * **touch** uses a 2× landscape viewport and Chrome DevTools Protocol touch events. It exercises simultaneous movement and aiming, preview accuracy, tap tolerance, dash, simulated 44 px side insets and a 21 px bottom inset, cancellation, rotation, browser focus loss, camera buttons, pause, instructions and persistent settings.
 * **journey** drives the movement stick, aimed throws, recall and Interact through the route in path.txt, including a deliberate defeat in Reedmill, retry, the final bell, the lights returning and Play Again. **green** is the shorter Cottage Green smoke test.

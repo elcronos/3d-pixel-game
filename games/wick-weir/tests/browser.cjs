@@ -230,6 +230,39 @@ async function keyboard(a) {
     assert.equal(a.state.bufferH,360)
 }
 
+// A tilted billboard can slice through the wall even when the feet are clear.
+// Replay frames 35, 67 and 95 of clip(). At 2x the teal hat covers about
+// 240 pixels in the open and fewer than 10 behind the foreground pine.
+async function porch(a) {
+    const hatPixels = () => a.page.evaluate(() => {
+        // Read the centre of the 1280x720 frame before WebGL clears its buffer.
+        window.__GAME__.tick(0)
+        const gl=document.querySelector('canvas').getContext('webgl2')
+        const pixels=new Uint8Array(200*100*4)
+        gl.readPixels(540,310,200,100,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
+        let count=0
+        for(let i=0;i<pixels.length;i+=4) {
+            const red=pixels[i]
+            if(pixels[i+1]>red+70 && pixels[i+2]>red+30) count++
+        }
+        return count
+    })
+    await a.key('Enter')
+    await a.settle()
+    await a.tick(60+9*2)
+    await a.page.keyboard.down('a')
+    await a.page.keyboard.down('w')
+    await a.tick(54)
+    await a.page.keyboard.up('w')
+    near(a.state.z,-.207,.02,'Porch approach')
+    assert.ok(await hatPixels()>120,'Cottage obscured the lamplighter in front of the wall')
+    await a.tick(64)
+    assert.ok(await hatPixels()<60,'Foreground pine should obscure the lamplighter')
+    await a.tick(56)
+    await a.page.keyboard.up('a')
+    assert.ok(await hatPixels()>120,'Lamplighter did not emerge from behind the pine')
+}
+
 async function blocked(a) {
     await a.key('Enter')
     assert.equal(a.state.screen,Play)
@@ -547,6 +580,7 @@ async function main() {
     fs.mkdirSync(evidence,{recursive:true})
     const cases={
         keyboard:[keyboard],
+        porch:[porch],
         live:[live],
         clip:[clip],
         blocked:[blocked,false,true],
@@ -554,7 +588,7 @@ async function main() {
         green:[a=>journey(a,true),true],
         journey:[journey,true]
     }
-    const chosen=process.argv.length>2 ? process.argv.slice(2) : ['live','keyboard','blocked','touch','journey']
+    const chosen=process.argv.length>2 ? process.argv.slice(2) : ['live','keyboard','porch','blocked','touch','journey']
     // Keep the Web Audio graph active on headless Macs without an output device.
     const browser=await chromium.launch({args:['--enable-unsafe-swiftshader','--disable-audio-output']})
     console.log('Chromium',browser.version(),url)

@@ -58,7 +58,8 @@ in vec2 uv;
 out vec4 finalColor;
 uniform sampler2D texture0,zmap;
 uniform vec2 px, lines;
-uniform vec3 hero, glow;
+uniform vec4 hero;
+uniform vec3 glow;
 uniform float pulse;
 float depth(vec2 pos){return texture(zmap,pos).r*100.;}
 void main(){
@@ -82,7 +83,7 @@ void main(){
     // Only show the small locator when both the body and hat are obscured.
     vec2 mark=(uv-hero.xy)*vec2(640.,360.)-vec2(0.,31.);
     if(abs(mark.x)+abs(mark.y)<5.5 && depth(hero.xy)<hero.z-.32 &&
-       depth(hero.xy+vec2(0.,.027))<hero.z-.32) {
+       depth(hero.xy+vec2(0.,.027))<hero.w-.32) {
         c=abs(mark.x)+abs(mark.y)<3.7?vec3(1.,.94,.63):vec3(.23,.14,.16);
     }
     finalColor=vec4(c,1.);
@@ -181,13 +182,19 @@ static void spark(V p,float y,float s,Color c){
     DrawCube(at(p,y),.05f,s,.05f,c);
     DrawCube(at(p,y),s*.82f,.05f,s*.82f,c);
 }
-static void sprite(const View& v,V p,float y,int col,int row,float w,Color c=WHITE,bool flip=false){
+enum class SpritePlane { Facing, Upright };
+static void sprite(const View& v,V p,float y,int col,int row,float w,Color c=WHITE,bool flip=false,
+                   SpritePlane plane=SpritePlane::Facing){
     float u0=(48*col+.08f)/atlas.width,u1=(48*(col+1)-.08f)/atlas.width;
     float t0=(48*row+.08f)/atlas.height,t1=(48*(row+1)-.08f)/atlas.height;
     if(flip)std::swap(u0,u1);
+    // Keep the lamplighter vertically above their feet near walls. Compensate
+    // for orthographic foreshortening so the projected sprite stays identical.
+    const bool upright=plane==SpritePlane::Upright;
+    const float lean=upright?0.f:sinf(pitch),rise=upright?1.f/cosf(pitch):cosf(pitch);
     auto vert=[&](float x,float h,float u,float t){
-        V pos=p+v.right*x-v.down*(h*sinf(pitch));
-        rlTexCoord2f(u,t);rlVertex3f(pos.x,y+h*cosf(pitch),pos.z);
+        V pos=p+v.right*x-v.down*(h*lean);
+        rlTexCoord2f(u,t);rlVertex3f(pos.x,y+h*rise,pos.z);
     };
     rlSetTexture(atlas.id);
     rlBegin(RL_QUADS);
@@ -355,7 +362,7 @@ static void actors(const Game& g,const View& v,const Input& aim,bool preview){
     if(g.pose==Pose::Throw)col=8+step;
     if(g.lamp==Lamp::Hand)col+=17;
     Color tint=g.dim>0?rgb(0xb59cda):g.health<3&&g.invulnerable>0&&k%2?rgb(0xff9884):WHITE;
-    sprite(v,g.player,.04f,col,dir,2.f,tint);
+    sprite(v,g.player,.04f,col,dir,2.f,tint,false,SpritePlane::Upright);
     EndShaderMode();
 }
 void App::drawWorld(){
@@ -405,8 +412,13 @@ void App::drawWorld(){
         f2(ink,"px",{1.f/v.bw,1.f/v.bh});
         f2(ink,"lines",{float(v.outlines),float(v.highlights)});
         auto uv=[&](V p,float height){V q=v.worldToDisplay(p,height);return V{(q.x-v.box.x)/v.box.width,1-(q.z-v.box.y)/v.box.height};};
-        V hp=uv(g.player,.85f),lp=uv(lamp,g.lamp==Lamp::Hand?.43f:g.lightY+.16f);
-        f3(ink,"hero",{hp.x,hp.z,39.9f-dot(g.player-v.center,v.down)*cosf(pitch)});
+        constexpr float bodyY=.85f;
+        V hp=uv(g.player,bodyY),lp=uv(lamp,g.lamp==Lamp::Hand?.43f:g.lightY+.16f);
+        // The upright hat is closer to the camera than the body. Compare each
+        // occlusion sample to its own depth so the sprite cannot hide itself.
+        float bodyDepth=39.9f-dot(g.player-v.center,v.down)*cosf(pitch)-bodyY*sinf(pitch);
+        float hatDepth=bodyDepth-.027f*(v.span*9.f/16.f)*tanf(pitch);
+        f4(ink,"hero",{hp.x,hp.z,bodyDepth,hatDepth});
         f3(ink,"glow",{lp.x,lp.z,lightPower});
         f1(ink,"pulse",home?std::max(0.f,.78f-finale*1.55f):std::min(.82f,g.transition*1.3f));
         DrawTextureRec(sceneBuffer.texture,src,{0,0},WHITE);
